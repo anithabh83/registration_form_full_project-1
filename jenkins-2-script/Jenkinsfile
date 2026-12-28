@@ -1,0 +1,40 @@
+pipeline{
+    agent any
+
+
+    stages {
+
+
+        stage ('uptime'){
+            steps{
+                sh '''
+                    uptime
+                    '''
+                }
+            
+        }
+
+        stage ("RAM"){
+            steps{
+                sh '''
+                free-h
+                '''
+            }
+        }
+
+
+stage("disk"){
+    steps{
+        sh '''
+        df -h
+        '''
+        }
+}
+
+     
+
+        
+        
+    }
+
+}
