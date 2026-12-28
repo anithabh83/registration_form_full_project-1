@@ -17,7 +17,7 @@ pipeline{
         stage ("RAM"){
             steps{
                 sh '''
-                free-h
+                free -h
                 '''
             }
         }
