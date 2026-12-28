@@ -17,7 +17,7 @@ pipeline{
         stage ("RAM"){
             steps{
                 sh '''
-                free-h
+                free -h
                 '''
             }
         }
@@ -33,6 +33,13 @@ stage("disk"){
 
      
 
+stage ("disk usage "){
+            steps{
+                sh '''
+                du -sh 
+                '''
+            }
+        }
         
         
     }
