@@ -1,7 +1,7 @@
 pipeline{
     agent any
 
-    envvironment{
+    environment{
         IMAGE_NAME= "registration_form:${GIT_COMMIT}"
             }
 
