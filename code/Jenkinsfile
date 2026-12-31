@@ -6,9 +6,8 @@ pipeline{
             steps{
                 sh '''
                 printenv
+                '''
                 }
-
-
             }
         }
     }
