@@ -2,7 +2,7 @@ pipeline{
     agent any
 
     envvironment{
-        IMAGE_NAME= registration_form:${GIT_COMMIT}
+        IMAGE_NAME= "registration_form:${GIT_COMMIT}"
             }
 
     stages{
