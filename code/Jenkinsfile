@@ -15,5 +15,14 @@ pipeline{
                 '''
                 }
             }
+
+
+            stage('testing the image){
+            steps{
+            sh '''
+            docker run -it -d -p 9001:8501 --name project ${IMAGE_NAME} 
+            '''
+            }
+            }
         }
     }
