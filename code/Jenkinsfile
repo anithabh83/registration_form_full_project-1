@@ -23,7 +23,7 @@ pipeline{
             stage('testing the image'){
             steps{
             sh '''
-            docker run -it -d -p 9002:8501 --name pro ${IMAGE_NAME} 
+            docker run -it -d -p 9003:8501 --name mypro ${IMAGE_NAME} 
             '''
             }
             }
