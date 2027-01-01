@@ -1,11 +1,11 @@
 pipeline{
     agent any
 
-    environment{
-        IMAGE_NAME= "registration_form:${GIT_COMMIT}"
-        ECR_URI=crentials('ecr-repository-uri')
-        AWS_REGION = credentials('aws-region')
-            }
+   environment {
+    IMAGE_NAME = "registration_form:${GIT_COMMIT}"
+    ECR_URI = credentials('ecr-repository-uri')
+    AWS_REGION = credentials('aws-region')
+}
 
     stages{
             stage('build'){
