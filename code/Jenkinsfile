@@ -21,8 +21,6 @@ pipeline{
             stage('testing the image'){
             steps{
             sh '''
-            docker kill py_project
-            docker rm py_project
             docker run -it -d -p 9001:8501 --name py_project ${IMAGE_NAME} 
             '''
             }
