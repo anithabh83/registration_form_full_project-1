@@ -3,6 +3,8 @@ pipeline{
 
     environment{
         IMAGE_NAME= "registration_form:${GIT_COMMIT}"
+        ECR_URI=crentials('ecr-repository-uri')
+        AWS_REGION = credentials('aws-region')
             }
 
     stages{
@@ -25,5 +27,24 @@ pipeline{
             '''
             }
             }
+             stage('Login to ECR') {
+            steps {
+                sh '''
+                    aws ecr get-login-password --region ${AWS_REGION} |
+                    docker login --username AWS --password-stdin ${ECR_URI%/*}
+                '''
+            }
+        }
+            stage('push image to ECR'){
+                steps{
+                    sh '''
+                    docker tag ${IMAGE_NAME} ${ECR_URI}
+                    docker push ${ECR_URI}
+                    '''  
+                }
+            }
+
+
+
         }
     }
