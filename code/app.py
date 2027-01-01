@@ -94,7 +94,7 @@ if submitted:
         st.markdown("---")
 
         # --- Project Videos ---
-        col1, col2, col3 = st.columns(3)
+        col1, col2, col3, col4 = st.columns(4)
 
         with col1:
             st.markdown(
@@ -118,6 +118,16 @@ if submitted:
             st.markdown(
                 "📺 [Click to view videos](https://www.youtube.com/@MicroDegree/videos)"
             )
+        
+        with col4:
+            st.markdown(
+                '<p class="sub-title">Registration Tutorial from microdegree </p>',
+                unsafe_allow_html=True
+            )
+            st.markdown(
+                "📺 [Click to view videos](https://www.youtube.com/watch?v=6Vx4DuW_g4A)"
+            )
+
 
         st.markdown("---")
 

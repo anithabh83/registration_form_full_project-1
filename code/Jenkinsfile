@@ -21,7 +21,7 @@ pipeline{
             stage('testing the image'){
             steps{
             sh '''
-            docker run -it -d -p 9001:8501 --name py_project ${IMAGE_NAME} 
+            docker run -it -d -p 9002:8501 --name proj ${IMAGE_NAME} 
             '''
             }
             }
