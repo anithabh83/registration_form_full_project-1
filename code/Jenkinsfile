@@ -12,6 +12,7 @@ pipeline{
                 whoami
                 printenv
                 docker build -t ${IMAGE_NAME} .
+                echo "hello"
                 '''
                 }
             }
